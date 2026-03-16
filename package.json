@@ -1,0 +1,12 @@
+{
+  "name": "gula-menu",
+  "version": "1.0.0",
+  "description": "Gula.menu — Cardápio digital com QR Code na mesa",
+  "scripts": {
+    "build": "echo 'Static site - no build needed'",
+    "start": "npx serve ."
+  },
+  "keywords": ["cardapio-digital", "qr-code", "restaurante"],
+  "author": "DigiOffice",
+  "license": "MIT"
+}
