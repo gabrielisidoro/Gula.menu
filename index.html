@@ -1,0 +1,2342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gula.menu — Cardápio digital com QR Code na mesa. Pedido direto para a cozinha, sem garçom, sem erro, sem freela. Para restaurantes, bares e cafeterias." />
+  <meta name="keywords" content="cardápio digital, QR code mesa, restaurante, bar, cafeteria, autoatendimento, gula menu, digioffice" />
+  <title>Gula.menu — QR Code na Mesa | Chega de Depender de Garçom Freela</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:       #FF6B00;
+      --orange-light: #FF8C38;
+      --orange-dark:  #E05A00;
+      --orange-bg:    #FFF4EC;
+      --dark:         #1a1a1a;
+      --dark2:        #2d2d2d;
+      --dark3:        #3d3d3d;
+      --text:         #333333;
+      --muted:        #666666;
+      --light-bg:     #FAFAFA;
+      --white:        #ffffff;
+      --border:       #e8e8e8;
+      --shadow:       0 4px 24px rgba(0,0,0,.10);
+      --shadow-lg:    0 12px 40px rgba(0,0,0,.16);
+      --radius:       16px;
+      --radius-sm:    10px;
+      --transition:   .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; line-height: 1.2; }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(255,107,0,.4);
+    }
+    .btn-primary:hover {
+      background: var(--orange-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(255,107,0,.5);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--orange);
+      border-color: var(--orange);
+    }
+    .btn-outline:hover {
+      background: var(--orange);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .btn-white {
+      background: var(--white);
+      color: var(--orange);
+      box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    }
+    .btn-white:hover {
+      background: var(--orange-bg);
+      transform: translateY(-2px);
+    }
+    .btn-pulse {
+      animation: pulse 2.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(255,107,0,.4); }
+      50%       { box-shadow: 0 4px 36px rgba(255,107,0,.8); }
+    }
+
+    /* ===== SECTION TITLES ===== */
+    .section-label {
+      display: inline-block;
+      background: var(--orange-bg);
+      color: var(--orange);
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 600px;
+    }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-header .section-subtitle { margin: 0 auto; }
+
+    /* ===== WAVE DIVIDERS ===== */
+    .wave-divider { display: block; width: 100%; overflow: hidden; line-height: 0; }
+    .wave-divider svg { display: block; width: 100%; }
+
+    /* ===== REVEAL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal-left.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal-right.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* =============================================
+       1. HEADER FIXO
+    ============================================= */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(26,26,26,.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,107,0,.15);
+      transition: var(--transition);
+    }
+    #header.scrolled {
+      background: rgba(26,26,26,.98);
+      box-shadow: 0 2px 24px rgba(0,0,0,.4);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 24px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--white);
+    }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: var(--orange);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo span { color: var(--orange); }
+
+    nav { display: flex; gap: 8px; }
+    nav a {
+      color: rgba(255,255,255,.8);
+      font-size: .9rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+    nav a:hover { color: var(--white); background: rgba(255,107,0,.15); }
+
+    .header-cta { display: flex; align-items: center; gap: 12px; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: var(--dark);
+      border-top: 1px solid rgba(255,107,0,.2);
+      padding: 24px;
+      z-index: 999;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block;
+      color: rgba(255,255,255,.85);
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .mobile-menu .btn { margin-top: 20px; width: 100%; justify-content: center; }
+
+    /* =============================================
+       2. HERO
+    ============================================= */
+    #hero {
+      padding: 140px 0 80px;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 60%, #2a1500 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255,107,0,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,107,0,.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,107,0,.15);
+      border: 1px solid rgba(255,107,0,.3);
+      color: var(--orange-light);
+      font-size: .85rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+    }
+    .hero-badge span { width: 8px; height: 8px; background: var(--orange); border-radius: 50%; animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      color: var(--white);
+      margin-bottom: 20px;
+      line-height: 1.15;
+    }
+    .hero-title .highlight { color: var(--orange); }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.7);
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .hero-badge-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--white);
+      font-size: .85rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .hero-badge-item .check { color: #4ade80; font-size: 1rem; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+    /* HERO VISUAL */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+    .phone-mockup {
+      width: 280px;
+      height: 560px;
+      background: var(--dark2);
+      border: 3px solid rgba(255,255,255,.12);
+      border-radius: 40px;
+      position: relative;
+      box-shadow: 0 40px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,107,0,.2);
+      overflow: hidden;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+
+    .phone-notch {
+      width: 100px; height: 24px;
+      background: var(--dark);
+      border-radius: 0 0 16px 16px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .phone-screen {
+      padding: 12px;
+      height: calc(100% - 24px);
+      background: linear-gradient(160deg, #1e1e1e 0%, #111 100%);
+      overflow: hidden;
+    }
+    .phone-header-bar {
+      background: var(--orange);
+      border-radius: 12px 12px 0 0;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .phone-header-bar .logo-mini {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: .75rem;
+      color: var(--white);
+    }
+    .phone-menu-list {
+      background: #1e1e1e;
+      border-radius: 0 0 12px 12px;
+      overflow: hidden;
+    }
+    .phone-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .phone-menu-item .item-img {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--orange), var(--orange-light));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .phone-menu-item .item-info { flex: 1; }
+    .phone-menu-item .item-name {
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .phone-menu-item .item-price {
+      font-size: .68rem;
+      color: var(--orange-light);
+      font-weight: 700;
+    }
+    .phone-menu-item .item-add {
+      width: 22px; height: 22px;
+      background: var(--orange);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+    .phone-table-badge {
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .phone-table-badge .table-icon { font-size: 1.2rem; }
+    .phone-table-badge .table-text { font-size: .7rem; font-weight: 700; color: var(--white); line-height: 1.3; }
+
+    /* QR floating badge */
+    .qr-badge {
+      position: absolute;
+      top: 50px; right: -60px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+      animation: floatBadge 3.5s ease-in-out infinite;
+      animation-delay: .5s;
+    }
+    @keyframes floatBadge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .qr-badge svg { display: block; }
+    .qr-badge p { font-size: .65rem; font-weight: 700; color: var(--dark); text-align: center; margin-top: 6px; }
+
+    .stat-badge {
+      position: absolute;
+      bottom: 80px; left: -60px;
+      background: var(--orange);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-lg);
+      animation: floatBadge 3s ease-in-out infinite;
+      animation-delay: 1s;
+    }
+    .stat-badge .num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-badge .lbl { font-size: .65rem; font-weight: 600; color: rgba(255,255,255,.85); }
+
+    /* =============================================
+       3. SEÇÃO DOR
+    ============================================= */
+    #dor {
+      padding: 100px 0;
+      background: var(--light-bg);
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .pain-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      cursor: default;
+    }
+    .pain-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .pain-card .emoji { font-size: 2.2rem; margin-bottom: 12px; }
+    .pain-card p {
+      font-size: .95rem;
+      color: var(--text);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .pain-cta {
+      text-align: center;
+      padding: 32px;
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+      border-radius: var(--radius);
+      color: var(--white);
+    }
+    .pain-cta p {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .pain-cta span {
+      font-size: 1rem;
+      opacity: .85;
+    }
+
+    /* =============================================
+       4. COMO FUNCIONA
+    ============================================= */
+    #como-funciona {
+      padding: 100px 0;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    #como-funciona::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(255,107,0,.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #como-funciona .section-title { color: var(--white); }
+    #como-funciona .section-subtitle { color: rgba(255,255,255,.6); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 52px; left: 12.5%; right: 12.5%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--orange), var(--orange-light), var(--orange), transparent);
+      opacity: .5;
+    }
+    .step-item {
+      text-align: center;
+      padding: 0 16px;
+      position: relative;
+    }
+    .step-icon-wrap {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: rgba(255,107,0,.1);
+      border: 2px solid rgba(255,107,0,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2.4rem;
+      position: relative;
+      z-index: 2;
+      transition: var(--transition);
+    }
+    .step-item:hover .step-icon-wrap {
+      background: rgba(255,107,0,.2);
+      border-color: var(--orange);
+      transform: scale(1.08);
+    }
+    .step-num {
+      position: absolute;
+      top: -8px; right: -8px;
+      width: 28px; height: 28px;
+      background: var(--orange);
+      border-radius: 50%;
+      font-size: .75rem;
+      font-weight: 800;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .step-desc {
+      font-size: .88rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.6;
+    }
+
+    /* =============================================
+       5. VÍDEO
+    ============================================= */
+    #video {
+      padding: 100px 0;
+      background: var(--dark2);
+    }
+    #video .section-title { color: var(--white); }
+    #video .section-subtitle { color: rgba(255,255,255,.6); }
+
+    .video-container {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto 40px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,.5);
+    }
+    .video-placeholder {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a0a00 50%, #0f0f0f 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+      cursor: pointer;
+    }
+    .video-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(255,107,0,0.08)'/%3E%3C/svg%3E") repeat;
+    }
+    .play-btn {
+      width: 90px; height: 90px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--white);
+      box-shadow: 0 0 0 0 rgba(255,107,0,.4);
+      animation: playPulse 2s infinite;
+      position: relative;
+      z-index: 2;
+      transition: var(--transition);
+    }
+    .play-btn:hover { transform: scale(1.1); background: var(--orange-dark); }
+    @keyframes playPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255,107,0,.4); }
+      70% { box-shadow: 0 0 0 28px rgba(255,107,0,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,107,0,0); }
+    }
+    .video-placeholder p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: rgba(255,255,255,.85);
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    .video-placeholder span {
+      font-size: .9rem;
+      color: rgba(255,255,255,.45);
+      position: relative;
+      z-index: 2;
+    }
+    .video-cta {
+      text-align: center;
+      font-size: 1rem;
+      color: rgba(255,255,255,.6);
+    }
+    .video-cta a {
+      color: var(--orange-light);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Embedded video (shown after click) */
+    .video-embed {
+      display: none;
+      aspect-ratio: 16/9;
+    }
+    .video-embed iframe {
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* =============================================
+       6. FUNCIONALIDADES
+    ============================================= */
+    #funcionalidades {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .feat-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .feat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--orange-light));
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+    .feat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(255,107,0,.3);
+    }
+    .feat-card:hover::before { transform: scaleX(1); }
+    .feat-icon {
+      width: 56px; height: 56px;
+      background: var(--orange-bg);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    .feat-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .feat-card p {
+      font-size: .92rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* =============================================
+       7. PARA QUEM É
+    ============================================= */
+    #para-quem {
+      padding: 100px 0;
+      background: var(--light-bg);
+    }
+    .target-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .target-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px 28px;
+      text-align: center;
+      border: 2px solid var(--border);
+      transition: var(--transition);
+    }
+    .target-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+    .target-card .emoji { font-size: 3rem; margin-bottom: 16px; }
+    .target-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .target-card p { font-size: .9rem; color: var(--muted); }
+
+    .target-text {
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--text);
+      font-weight: 600;
+      padding: 24px;
+      background: var(--orange-bg);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--orange);
+    }
+
+    /* =============================================
+       8. SOCIAL PROOF / NÚMEROS
+    ============================================= */
+    #numeros {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--dark) 0%, #1a0a00 50%, var(--dark2) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #numeros::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='1.5' fill='rgba(255,107,0,0.07)'/%3E%3C/svg%3E") repeat;
+    }
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      position: relative;
+      z-index: 2;
+    }
+    .number-item {
+      text-align: center;
+      padding: 32px 16px;
+      border: 1px solid rgba(255,107,0,.2);
+      border-radius: var(--radius);
+      background: rgba(255,107,0,.05);
+      transition: var(--transition);
+    }
+    .number-item:hover {
+      background: rgba(255,107,0,.12);
+      border-color: rgba(255,107,0,.5);
+      transform: translateY(-4px);
+    }
+    .number-big {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .number-label {
+      font-size: .9rem;
+      color: rgba(255,255,255,.7);
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    /* =============================================
+       9. FAQ
+    ============================================= */
+    #faq {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    .faq-item {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-item.open {
+      border-color: var(--orange);
+      box-shadow: 0 4px 20px rgba(255,107,0,.1);
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      cursor: pointer;
+      text-align: left;
+      gap: 16px;
+    }
+    .faq-question span {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--dark);
+      transition: var(--transition);
+    }
+    .faq-item.open .faq-question span { color: var(--orange); }
+    .faq-icon {
+      width: 28px; height: 28px;
+      background: var(--light-bg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.2rem;
+      color: var(--orange);
+      transition: var(--transition);
+    }
+    .faq-item.open .faq-icon { background: var(--orange); color: var(--white); transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .45s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; }
+    .faq-answer p {
+      padding: 0 24px 20px;
+      font-size: .95rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       10. FORMULÁRIO LEAD
+    ============================================= */
+    #contato {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #contato::before {
+      content: '';
+      position: absolute;
+      top: -150px; right: -150px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,107,0,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      position: relative;
+      z-index: 2;
+    }
+    .contact-info .section-label { background: rgba(255,107,0,.15); }
+    .contact-info .section-title { color: var(--white); margin-bottom: 20px; }
+    .contact-info p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .contact-benefits { display: flex; flex-direction: column; gap: 16px; }
+    .contact-benefit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,.8);
+      font-size: .95rem;
+      font-weight: 500;
+    }
+    .contact-benefit .icon {
+      width: 32px; height: 32px;
+      background: rgba(255,107,0,.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* FORM */
+    .lead-form {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px 36px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.3);
+    }
+    .lead-form h3 {
+      font-size: 1.4rem;
+      color: var(--dark);
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: .95rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      transition: var(--transition);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255,107,0,.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-group select { cursor: pointer; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 8px;
+    }
+    .form-submit:hover {
+      background: var(--orange-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255,107,0,.4);
+    }
+
+    .form-guarantees {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      justify-content: center;
+    }
+    .form-guarantee {
+      font-size: .8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .form-guarantee .check { color: #22c55e; }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 24px;
+    }
+    .form-success .success-icon {
+      width: 80px; height: 80px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 20px;
+      animation: successPop .5s cubic-bezier(.175,.885,.32,1.275);
+    }
+    @keyframes successPop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+    .form-success h3 { color: var(--dark); font-size: 1.4rem; margin-bottom: 10px; }
+    .form-success p { color: var(--muted); font-size: .95rem; }
+
+    /* Error */
+    .form-error {
+      font-size: .8rem;
+      color: #ef4444;
+      margin-top: 4px;
+      display: none;
+    }
+    .form-group.has-error input,
+    .form-group.has-error select {
+      border-color: #ef4444;
+    }
+    .form-group.has-error .form-error { display: block; }
+
+    /* =============================================
+       11. FOOTER
+    ============================================= */
+    footer {
+      background: #111;
+      padding: 60px 0 30px;
+      border-top: 1px solid rgba(255,107,0,.15);
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+    .footer-brand .logo { color: var(--white); margin-bottom: 14px; }
+    .footer-brand p {
+      font-size: .9rem;
+      color: rgba(255,255,255,.45);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .footer-social { display: flex; gap: 12px; }
+    .social-btn {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,.08);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.6);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    .social-btn:hover { background: var(--orange); color: var(--white); }
+
+    .footer-col h4 {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      font-size: .88rem;
+      color: rgba(255,255,255,.45);
+      transition: var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--orange-light); }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .88rem;
+      color: rgba(255,255,255,.45);
+      margin-bottom: 10px;
+    }
+    .footer-contact-item span { font-size: 1rem; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p {
+      font-size: .82rem;
+      color: rgba(255,255,255,.3);
+    }
+    .footer-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,107,0,.1);
+      border: 1px solid rgba(255,107,0,.2);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: .8rem;
+      color: var(--orange-light);
+      font-weight: 600;
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { justify-content: center; }
+      .qr-badge { right: 20px; }
+      .stat-badge { left: 20px; }
+      .pain-grid { grid-template-columns: repeat(2, 1fr); }
+      .feat-grid { grid-template-columns: repeat(2, 1fr); }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+      .steps-grid::before { display: none; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .header-cta .btn { display: none; }
+      .hamburger { display: flex; }
+
+      #hero { padding: 110px 0 60px; }
+      .hero-title { font-size: 2rem; }
+      .hero-badges { flex-direction: column; }
+      .phone-mockup { width: 220px; height: 440px; }
+      .qr-badge { right: 8px; top: 30px; }
+      .stat-badge { left: 8px; bottom: 40px; }
+
+      .pain-grid { grid-template-columns: 1fr; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .target-grid { grid-template-columns: 1fr; }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: 1fr; gap: 32px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .lead-form { padding: 28px 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .section-title { font-size: 1.6rem; }
+      .hero-title { font-size: 1.8rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { justify-content: center; }
+      .numbers-grid { grid-template-columns: 1fr 1fr; }
+      .phone-mockup { width: 200px; height: 400px; }
+      .qr-badge, .stat-badge { display: none; }
+    }
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 900;
+      background: #25D366;
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.5);
+      transition: var(--transition);
+      animation: waPulse 3s infinite;
+    }
+    .whatsapp-float:hover { transform: scale(1.12); }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,.5); }
+      50%      { box-shadow: 0 4px 36px rgba(37,211,102,.9); }
+    }
+    .whatsapp-float svg { fill: white; }
+
+    /* ===== BACK TO TOP ===== */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      z-index: 900;
+      background: var(--orange);
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { transform: translateY(-3px); }
+    .back-to-top svg { stroke: white; fill: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header id="header">
+    <div class="container">
+      <div class="header-inner">
+        <!-- Logo -->
+        <a href="#hero" class="logo">
+          <div class="logo-icon">
+            <!-- QR icon -->
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect x="2" y="2" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.8"/>
+              <rect x="3.5" y="3.5" width="4" height="4" fill="white"/>
+              <rect x="13" y="2" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.8"/>
+              <rect x="14.5" y="3.5" width="4" height="4" fill="white"/>
+              <rect x="2" y="13" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.8"/>
+              <rect x="3.5" y="14.5" width="4" height="4" fill="white"/>
+              <rect x="13" y="13" width="2" height="2" fill="white"/>
+              <rect x="17" y="13" width="2" height="2" fill="white"/>
+              <rect x="13" y="17" width="2" height="2" fill="white"/>
+              <rect x="17" y="17" width="2" height="2" fill="white"/>
+              <rect x="15" y="15" width="2" height="2" fill="white"/>
+            </svg>
+          </div>
+          Gula<span>.menu</span>
+        </a>
+
+        <!-- Nav -->
+        <nav>
+          <a href="#funcionalidades">Funcionalidades</a>
+          <a href="#como-funciona">Como Funciona</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <!-- CTA -->
+        <div class="header-cta">
+          <a href="#contato" class="btn btn-primary btn-pulse">🚀 Quero uma Demo Grátis</a>
+        </div>
+
+        <!-- Hamburger -->
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#funcionalidades" onclick="closeMenu()">Funcionalidades</a>
+    <a href="#como-funciona" onclick="closeMenu()">Como Funciona</a>
+    <a href="#faq" onclick="closeMenu()">FAQ</a>
+    <a href="#contato" onclick="closeMenu()">Contato</a>
+    <a href="#contato" class="btn btn-primary" onclick="closeMenu()">🚀 Quero uma Demo Grátis</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <!-- Content -->
+        <div class="hero-content reveal-left">
+          <div class="hero-badge">
+            <span></span>
+            Cardápio Digital + QR Code na Mesa
+          </div>
+          <h1 class="hero-title">
+            Chega de depender de<br>
+            <span class="highlight">garçom freela.</span><br>
+            Seu cliente pede pelo<br>
+            QR Code na mesa.
+          </h1>
+          <p class="hero-subtitle">
+            O Gula.menu transforma restaurantes, bares e cafeterias com cardápio digital + autoatendimento. Pedido da mesa direto para a cozinha, <strong style="color:rgba(255,255,255,.9)">sem erro, sem espera, sem freela.</strong>
+          </p>
+
+          <div class="hero-badges">
+            <div class="hero-badge-item"><span class="check">✓</span> Até 70% menos custos com freela</div>
+            <div class="hero-badge-item"><span class="check">✓</span> Até 15% mais faturamento</div>
+            <div class="hero-badge-item"><span class="check">✓</span> Zero erro de pedido</div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#contato" class="btn btn-primary btn-pulse">🚀 Quero uma Demo Grátis</a>
+            <a href="#video" class="btn btn-outline">▶ Ver como funciona</a>
+          </div>
+        </div>
+
+        <!-- Phone Mockup -->
+        <div class="hero-visual reveal-right">
+          <div class="phone-mockup">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-header-bar">
+                <svg width="14" height="14" viewBox="0 0 22 22" fill="none">
+                  <rect x="2" y="2" width="7" height="7" rx="1.5" stroke="white" stroke-width="2"/>
+                  <rect x="3.5" y="3.5" width="4" height="4" fill="white"/>
+                  <rect x="13" y="2" width="7" height="7" rx="1.5" stroke="white" stroke-width="2"/>
+                  <rect x="14.5" y="3.5" width="4" height="4" fill="white"/>
+                  <rect x="2" y="13" width="7" height="7" rx="1.5" stroke="white" stroke-width="2"/>
+                  <rect x="3.5" y="14.5" width="4" height="4" fill="white"/>
+                  <rect x="13" y="13" width="2" height="2" fill="white"/>
+                  <rect x="17" y="13" width="2" height="2" fill="white"/>
+                </svg>
+                <span class="logo-mini">Gula.menu — Mesa 7</span>
+              </div>
+              <div class="phone-menu-list">
+                <div class="phone-menu-item">
+                  <div class="item-img">🍔</div>
+                  <div class="item-info">
+                    <div class="item-name">Smash Burguer</div>
+                    <div class="item-price">R$ 38,90</div>
+                  </div>
+                  <div class="item-add">+</div>
+                </div>
+                <div class="phone-menu-item">
+                  <div class="item-img">🍕</div>
+                  <div class="item-info">
+                    <div class="item-name">Pizza Margherita</div>
+                    <div class="item-price">R$ 55,00</div>
+                  </div>
+                  <div class="item-add">+</div>
+                </div>
+                <div class="phone-menu-item">
+                  <div class="item-img">🥗</div>
+                  <div class="item-info">
+                    <div class="item-name">Salada Caesar</div>
+                    <div class="item-price">R$ 29,90</div>
+                  </div>
+                  <div class="item-add">+</div>
+                </div>
+                <div class="phone-menu-item">
+                  <div class="item-img">🍺</div>
+                  <div class="item-info">
+                    <div class="item-name">Cerveja Artesanal</div>
+                    <div class="item-price">R$ 18,00</div>
+                  </div>
+                  <div class="item-add">+</div>
+                </div>
+              </div>
+              <div class="phone-table-badge">
+                <div class="table-icon">✅</div>
+                <div class="table-text">Pedido enviado à<br>cozinha com sucesso!</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QR floating badge -->
+          <div class="qr-badge">
+            <svg width="52" height="52" viewBox="0 0 52 52">
+              <!-- QR code visual representation -->
+              <rect width="52" height="52" rx="6" fill="#f9f9f9"/>
+              <!-- Top-left finder -->
+              <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+              <rect x="8" y="8" width="10" height="10" rx="1" fill="#1a1a1a"/>
+              <!-- Top-right finder -->
+              <rect x="30" y="4" width="18" height="18" rx="2" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+              <rect x="34" y="8" width="10" height="10" rx="1" fill="#1a1a1a"/>
+              <!-- Bottom-left finder -->
+              <rect x="4" y="30" width="18" height="18" rx="2" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+              <rect x="8" y="34" width="10" height="10" rx="1" fill="#1a1a1a"/>
+              <!-- Data modules -->
+              <rect x="30" y="30" width="4" height="4" fill="#1a1a1a"/>
+              <rect x="36" y="30" width="4" height="4" fill="#FF6B00"/>
+              <rect x="44" y="30" width="4" height="4" fill="#1a1a1a"/>
+              <rect x="30" y="36" width="4" height="4" fill="#FF6B00"/>
+              <rect x="38" y="36" width="6" height="4" fill="#1a1a1a"/>
+              <rect x="30" y="42" width="8" height="4" fill="#1a1a1a"/>
+              <rect x="40" y="42" width="4" height="4" fill="#FF6B00"/>
+              <rect x="46" y="42" width="2" height="4" fill="#1a1a1a"/>
+            </svg>
+            <p>QR Code<br>na Mesa</p>
+          </div>
+
+          <!-- Stat badge -->
+          <div class="stat-badge">
+            <div class="num">-70%</div>
+            <div class="lbl">custo freela</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave -->
+  <div class="wave-divider" style="background:var(--dark);">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="height:60px;">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#FAFAFA"/>
+    </svg>
+  </div>
+
+  <!-- ===== DOR ===== -->
+  <section id="dor">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">⚡ Você se identifica?</div>
+        <h2 class="section-title">Você já passou por alguma<br>dessas situações?</h2>
+        <p class="section-subtitle">Esses são os problemas reais que donos de restaurantes, bares e cafeterias enfrentam todos os dias.</p>
+      </div>
+
+      <div class="pain-grid">
+        <div class="pain-card reveal">
+          <div class="emoji">😤</div>
+          <p>Gastou fortunas com <strong>garçom freela no final de semana</strong> e ainda teve erro de pedido — e o cliente foi embora sem voltar.</p>
+        </div>
+        <div class="pain-card reveal" style="transition-delay:.1s">
+          <div class="emoji">⏱️</div>
+          <p>Cliente esperando <strong>20 minutos para ser atendido</strong> enquanto o salão lota e a fila do lado de fora cresce.</p>
+        </div>
+        <div class="pain-card reveal" style="transition-delay:.2s">
+          <div class="emoji">📋</div>
+          <p><strong>Pedido anotado errado</strong>, prato refeito, cliente insatisfeito — e aquela sensação de que o prejuízo poderia ter sido evitado.</p>
+        </div>
+        <div class="pain-card reveal" style="transition-delay:.3s">
+          <div class="emoji">🍳</div>
+          <p>Cozinha recebendo <strong>pedido confuso ou errado</strong> porque o garçom esqueceu, anotou mal ou não conseguiu passar direito.</p>
+        </div>
+        <div class="pain-card reveal" style="transition-delay:.4s">
+          <div class="emoji">💸</div>
+          <p><strong>Faturamento estagnado</strong> porque a equipe não dá conta de atender todos — e você não consegue crescer sem contratar mais.</p>
+        </div>
+        <div class="pain-card reveal" style="transition-delay:.5s">
+          <div class="emoji">🔄</div>
+          <p><strong>Alto turnover de garçons</strong>, treinamento constante, custo que não para de subir — e a operação que nunca se estabiliza.</p>
+        </div>
+      </div>
+
+      <div class="pain-cta reveal">
+        <p>O Gula.menu resolve tudo isso com QR Code na mesa. 🎯</p>
+        <span>Cardápio digital + pedido direto para a cozinha. Sem garçom intermediário, sem erro, sem freela.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave -->
+  <div class="wave-divider" style="background:var(--light-bg);">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="height:60px;">
+      <path d="M0,0 C360,60 1080,0 1440,60 L1440,60 L0,60 Z" fill="var(--dark)"/>
+    </svg>
+  </div>
+
+  <!-- ===== COMO FUNCIONA ===== -->
+  <section id="como-funciona">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label" style="background:rgba(255,107,0,.15); color:var(--orange-light);">🚀 Simples assim</div>
+        <h2 class="section-title">Da mesa para a cozinha<br>em segundos</h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,.55)">Sem garçom, sem anotação, sem erro. O pedido vai direto do celular do cliente para a tela da cozinha.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-item reveal" style="transition-delay:.0s">
+          <div class="step-icon-wrap">
+            <span>📱</span>
+            <div class="step-num">1</div>
+          </div>
+          <div class="step-title">Cliente escaneia o QR Code</div>
+          <div class="step-desc">Câmera do celular, sem aplicativo. O cardápio abre direto no navegador em segundos.</div>
+        </div>
+        <div class="step-item reveal" style="transition-delay:.15s">
+          <div class="step-icon-wrap">
+            <span>🍽️</span>
+            <div class="step-num">2</div>
+          </div>
+          <div class="step-title">Escolhe no cardápio digital</div>
+          <div class="step-desc">Interface bonita, fotos dos pratos, descrições e preços atualizados em tempo real.</div>
+        </div>
+        <div class="step-item reveal" style="transition-delay:.3s">
+          <div class="step-icon-wrap">
+            <span>⚡</span>
+            <div class="step-num">3</div>
+          </div>
+          <div class="step-title">Pedido vai direto para a cozinha</div>
+          <div class="step-desc">Sem garçom intermediário. O sistema (KDS) exibe o pedido na cozinha em tempo real.</div>
+        </div>
+        <div class="step-item reveal" style="transition-delay:.45s">
+          <div class="step-icon-wrap">
+            <span>🔔</span>
+            <div class="step-num">4</div>
+          </div>
+          <div class="step-title">Cozinha prepara e avisa</div>
+          <div class="step-desc">O cliente recebe a notificação quando o pedido estiver pronto. Experiência completa.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave -->
+  <div class="wave-divider" style="background:var(--dark);">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="height:60px;">
+      <path d="M0,60 C360,0 1080,60 1440,0 L1440,60 L0,60 Z" fill="var(--dark2)"/>
+    </svg>
+  </div>
+
+  <!-- ===== VÍDEO ===== -->
+  <section id="video">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label" style="background:rgba(255,107,0,.15); color:var(--orange-light);">🎬 Demonstração</div>
+        <h2 class="section-title">Veja o Gula.menu<br>funcionando na prática</h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,.55)">Em menos de 2 minutos você entende como o sistema transforma sua operação.</p>
+      </div>
+
+      <div class="video-container reveal">
+        <!-- Placeholder (click to embed) -->
+        <div class="video-placeholder" id="videoPlaceholder">
+          <div class="play-btn" onclick="loadVideo()">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <p>Assista como funciona o Gula.menu</p>
+          <span>Clique para reproduzir · ~2 minutos</span>
+        </div>
+        <!-- Embed placeholder -->
+        <div class="video-embed" id="videoEmbed">
+          <iframe
+            src="about:blank"
+            id="videoIframe"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            title="Demonstração Gula.menu">
+          </iframe>
+        </div>
+      </div>
+
+      <p class="video-cta reveal">
+        Quer ver ao vivo no seu restaurante? →
+        <a href="#contato">Agendar demonstração gratuita</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Wave -->
+  <div class="wave-divider" style="background:var(--dark2);">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="height:60px;">
+      <path d="M0,30 C480,0 960,60 1440,30 L1440,60 L0,60 Z" fill="var(--white)"/>
+    </svg>
+  </div>
+
+  <!-- ===== FUNCIONALIDADES ===== -->
+  <section id="funcionalidades">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">⚙️ Funcionalidades</div>
+        <h2 class="section-title">Tudo que sua operação precisa,<br>em um só lugar</h2>
+        <p class="section-subtitle">Do cardápio digital à gestão da cozinha — o Gula.menu centraliza toda a operação do seu estabelecimento.</p>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-card reveal">
+          <div class="feat-icon">📲</div>
+          <h3>QR Code na Mesa</h3>
+          <p>Cliente escaneia, escolhe e pede direto no celular. Sem aplicativo, sem garçom intermediário, sem espera.</p>
+        </div>
+        <div class="feat-card reveal" style="transition-delay:.1s">
+          <div class="feat-icon">🍳</div>
+          <h3>Integração Cozinha (KDS)</h3>
+          <p>Pedido aparece na tela da cozinha em tempo real, com controle de tempo de preparo e alertas de atraso.</p>
+        </div>
+        <div class="feat-card reveal" style="transition-delay:.2s">
+          <div class="feat-icon">📊</div>
+          <h3>Gestão de Pedidos</h3>
+          <p>Acompanhe todos os pedidos em tempo real, de todos os canais, em uma só tela. Menos ruído, mais controle.</p>
+        </div>
+        <div class="feat-card reveal" style="transition-delay:.3s">
+          <div class="feat-icon">🚀</div>
+          <h3>Integração iFood / Delivery</h3>
+          <p>iFood, 99 e Keeta integrados no mesmo sistema. Um único lugar para gerenciar todos os pedidos.</p>
+        </div>
+        <div class="feat-card reveal" style="transition-delay:.4s">
+          <div class="feat-icon">💳</div>
+          <h3>Mais PIX, Menos Espera</h3>
+          <p>Aumento considerável no pagamento via PIX com o sistema integrado. Receba mais rápido, sem complicação.</p>
+        </div>
+        <div class="feat-card reveal" style="transition-delay:.5s">
+          <div class="feat-icon">📈</div>
+          <h3>Relatórios e Dados</h3>
+          <p>Histórico de consumo, dados dos clientes, análise de desempenho por setor e tempo médio de atendimento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave -->
+  <div class="wave-divider" style="background:white;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="height:60px;">
+      <path d="M0,0 C360,60 1080,0 1440,60 L1440,60 L0,60 Z" fill="var(--light-bg)"/>
+    </svg>
+  </div>
+
+  <!-- ===== PARA QUEM É ===== -->
+  <section id="para-quem">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">🎯 Público Ideal</div>
+        <h2 class="section-title">Feito para quem opera<br>com gente real</h2>
+        <p class="section-subtitle">O Gula.menu foi pensado para estabelecimentos que precisam de agilidade, controle e menos dependência de mão de obra.</p>
+      </div>
+
+      <div class="target-grid">
+        <div class="target-card reveal">
+          <div class="emoji">🍽️</div>
+          <h3>Restaurantes</h3>
+          <p>Controle total dos pedidos, redução de erros no salão e integração com delivery para restaurantes de qualquer porte.</p>
+        </div>
+        <div class="target-card reveal" style="transition-delay:.15s">
+          <div class="emoji">☕</div>
+          <h3>Cafeterias</h3>
+          <p>Atendimento ágil nos horários de pico, cardápio digital atualizado e pagamento facilitado via PIX.</p>
+        </div>
+        <div class="target-card reveal" style="transition-delay:.3s">
+          <div class="emoji">🍺</div>
+          <h3>Bares e Baladas</h3>
+          <p>Pedidos por QR Code na mesa ou no balcão, sem fila, sem garçom de fim de semana — e mais consumo por mesa.</p>
+        </div>
+      </div>
+
+      <div class="target-text reveal">
+        "Se você sofre com falta de garçom, pico de movimento ou erros de pedido — <strong style="color:var(--orange)">o Gula.menu é para você.</strong>"
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave -->
+  <div class="wave-divider" style="background:var(--light-bg);">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="height:60px;">
+      <path d="M0,60 C480,0 960,60 1440,0 L1440,60 L0,60 Z" fill="var(--dark)"/>
+    </svg>
+  </div>
+
+  <!-- ===== NÚMEROS ===== -->
+  <section id="numeros">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label" style="background:rgba(255,107,0,.15); color:var(--orange-light);">📊 Resultados Reais</div>
+        <h2 class="section-title" style="color:var(--white)">Números que falam por si</h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,.55)">Resultados práticos de operações que já usam o Gula.menu.</p>
+      </div>
+
+      <div class="numbers-grid">
+        <div class="number-item reveal">
+          <span class="number-big" data-target="70" data-suffix="%">0%</span>
+          <div class="number-label">Redução de custos com garçom freela e reposição de funcionários</div>
+        </div>
+        <div class="number-item reveal" style="transition-delay:.15s">
+          <span class="number-big" data-target="15" data-suffix="%">0%</span>
+          <div class="number-label">Aumento no faturamento com mais pedidos e menos espera</div>
+        </div>
+        <div class="number-item reveal" style="transition-delay:.3s">
+          <span class="number-big" data-target="30" data-suffix=" anos">0 anos</span>
+          <div class="number-label">De experiência da DigiOffice em tecnologia para alimentação</div>
+        </div>
+        <div class="number-item reveal" style="transition-delay:.45s">
+          <span class="number-big" data-zero="true">Zero</span>
+          <div class="number-label">Fila de suporte — atendimento humanizado via WhatsApp ou telefone</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave -->
+  <div class="wave-divider" style="background:var(--dark);">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="height:60px;">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="var(--white)"/>
+    </svg>
+  </div>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">❓ Dúvidas Frequentes</div>
+        <h2 class="section-title">Perguntas frequentes</h2>
+        <p class="section-subtitle">As dúvidas mais comuns de donos de restaurantes, bares e cafeterias antes de começar.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>O cliente precisa baixar algum aplicativo?</span>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-answer">
+            <p>Não. O cliente escaneia o QR Code com a câmera do celular e o cardápio abre direto no navegador, sem precisar instalar nada. Funciona em qualquer smartphone, iOS ou Android.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" style="transition-delay:.05s">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>E se o cliente não souber usar?</span>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-answer">
+            <p>A interface é extremamente simples e intuitiva. Em menos de 30 segundos qualquer pessoa consegue fazer o pedido. É tão fácil quanto usar o WhatsApp — sem treinamento necessário.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" style="transition-delay:.1s">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Como o pedido chega na cozinha?</span>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-answer">
+            <p>Automaticamente. Após o cliente confirmar o pedido, ele aparece instantaneamente na tela da cozinha (KDS — Kitchen Display System) em tempo real, sem precisar de garçom intermediário e sem risco de erro de transcrição.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" style="transition-delay:.15s">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Preciso de internet para funcionar?</span>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-answer">
+            <p>Sim, mas a operação é leve e não exige infraestrutura complexa. Funciona muito bem com o Wi-Fi padrão do estabelecimento. Não há necessidade de servidor local ou rede dedicada.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" style="transition-delay:.2s">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>E se a energia cair?</span>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-answer">
+            <p>Os dispositivos do sistema operam com bateria, garantindo continuidade da operação mesmo sem energia elétrica. Sua operação não para por causa de uma queda de luz.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" style="transition-delay:.25s">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Tem integração com iFood?</span>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-answer">
+            <p>Sim! O Gula.menu integra com iFood, 99 e Keeta, centralizando todos os pedidos — de todos os canais de venda — em um único sistema. Isso evita falhas de comunicação e reduz retrabalho entre salão, caixa e cozinha.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" style="transition-delay:.3s">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Quanto custa o Gula.menu?</span>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-answer">
+            <p>O modelo é variável e justo: <strong>em meses que você fatura menos, você paga menos.</strong> Não há cobrança por quantidade de equipamentos. Para receber uma proposta personalizada para o seu estabelecimento, agende uma demonstração gratuita — sem compromisso.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" style="transition-delay:.35s">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Como é o suporte após a contratação?</span>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-answer">
+            <p>Suporte humanizado todos os dias, via telefone ou WhatsApp, sem fila automática e sem robô de atendimento. Você fala com pessoas reais da DigiOffice — empresa com 30 anos de experiência em tecnologia para o setor de alimentação.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave -->
+  <div class="wave-divider" style="background:white;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="height:60px;">
+      <path d="M0,0 C480,60 960,0 1440,60 L1440,60 L0,60 Z" fill="var(--dark)"/>
+    </svg>
+  </div>
+
+  <!-- ===== FORMULÁRIO ===== -->
+  <section id="contato">
+    <div class="container">
+      <div class="contact-inner">
+        <!-- Left -->
+        <div class="contact-info">
+          <div class="section-label">🎯 Demonstração Gratuita</div>
+          <h2 class="section-title">Agende sua<br>demonstração gratuita</h2>
+          <p>Veja o sistema funcionando na realidade do seu restaurante, bar ou cafeteria. Sem compromisso, sem enrolação — só resultados práticos.</p>
+
+          <div class="contact-benefits reveal-left">
+            <div class="contact-benefit">
+              <div class="icon">✅</div>
+              <span>Demonstração 100% gratuita e personalizada</span>
+            </div>
+            <div class="contact-benefit">
+              <div class="icon">📞</div>
+              <span>Um especialista entra em contato no mesmo dia</span>
+            </div>
+            <div class="contact-benefit">
+              <div class="icon">💼</div>
+              <span>30 anos de experiência em tecnologia para alimentação</span>
+            </div>
+            <div class="contact-benefit">
+              <div class="icon">🔓</div>
+              <span>Sem fidelidade contratual — ficamos porque você quer</span>
+            </div>
+            <div class="contact-benefit">
+              <div class="icon">💬</div>
+              <span>Suporte humanizado via WhatsApp e telefone</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="lead-form reveal-right">
+          <h3>Preencha e fale com um especialista 👇</h3>
+
+          <!-- Success state -->
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon">🎉</div>
+            <h3>Recebemos seu contato!</h3>
+            <p>Um especialista do Gula.menu vai entrar em contato com você em breve via WhatsApp. Prepare-se para transformar seu atendimento!</p>
+          </div>
+
+          <!-- Form -->
+          <form id="leadForm" novalidate>
+            <div class="form-group" id="group-name">
+              <label for="name">Nome completo *</label>
+              <input type="text" id="name" name="name" placeholder="Seu nome completo" />
+              <div class="form-error">Por favor, informe seu nome.</div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" id="group-whatsapp">
+                <label for="whatsapp">WhatsApp *</label>
+                <input type="tel" id="whatsapp" name="whatsapp" placeholder="(11) 99999-9999" maxlength="15" />
+                <div class="form-error">Informe um WhatsApp válido.</div>
+              </div>
+              <div class="form-group" id="group-email">
+                <label for="email">E-mail *</label>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" />
+                <div class="form-error">Informe um e-mail válido.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" id="group-tipo">
+                <label for="tipo">Tipo de estabelecimento *</label>
+                <select id="tipo" name="tipo">
+                  <option value="">Selecione...</option>
+                  <option value="restaurante">Restaurante</option>
+                  <option value="bar">Bar</option>
+                  <option value="cafeteria">Cafeteria</option>
+                  <option value="lanchonete">Lanchonete</option>
+                  <option value="outro">Outro</option>
+                </select>
+                <div class="form-error">Selecione o tipo de estabelecimento.</div>
+              </div>
+              <div class="form-group">
+                <label for="mesas">Quantidade de mesas</label>
+                <select id="mesas" name="mesas">
+                  <option value="">Selecione...</option>
+                  <option value="1-10">1 a 10 mesas</option>
+                  <option value="11-30">11 a 30 mesas</option>
+                  <option value="31-50">31 a 50 mesas</option>
+                  <option value="50+">Mais de 50 mesas</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="mensagem">Mensagem (opcional)</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Conte um pouco sobre sua operação ou suas principais dores..."></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">
+              Quero minha Demo Gratuita →
+            </button>
+
+            <div class="form-guarantees">
+              <div class="form-guarantee"><span class="check">✓</span> Demonstração gratuita</div>
+              <div class="form-guarantee"><span class="check">✓</span> Sem compromisso</div>
+              <div class="form-guarantee"><span class="check">✓</span> Suporte humanizado</div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="#hero" class="logo">
+            <div class="logo-icon">
+              <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+                <rect x="2" y="2" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.8"/>
+                <rect x="3.5" y="3.5" width="4" height="4" fill="white"/>
+                <rect x="13" y="2" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.8"/>
+                <rect x="14.5" y="3.5" width="4" height="4" fill="white"/>
+                <rect x="2" y="13" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.8"/>
+                <rect x="3.5" y="14.5" width="4" height="4" fill="white"/>
+                <rect x="13" y="13" width="2" height="2" fill="white"/>
+                <rect x="17" y="13" width="2" height="2" fill="white"/>
+              </svg>
+            </div>
+            Gula<span>.menu</span>
+          </a>
+          <p>Cardápio digital com QR Code na mesa para restaurantes, bares e cafeterias. Pedido da mesa direto para a cozinha — sem garçom, sem erro, sem freela.</p>
+          <p style="margin-bottom:16px; color:rgba(255,255,255,.35); font-size:.82rem;">Uma solução DigiOffice — 30 anos de tecnologia para alimentação.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://wa.me/5511999999999" class="social-btn" aria-label="WhatsApp" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#funcionalidades">Funcionalidades</a></li>
+            <li><a href="#como-funciona">Como Funciona</a></li>
+            <li><a href="#para-quem">Para quem é</a></li>
+            <li><a href="#numeros">Resultados</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+
+        <!-- Contato -->
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <div class="footer-contact-item">
+            <span>💬</span>
+            <span>WhatsApp: (11) 99999-9999</span>
+          </div>
+          <div class="footer-contact-item">
+            <span>📧</span>
+            <span>contato@digioffice.com.br</span>
+          </div>
+          <div class="footer-contact-item">
+            <span>🌐</span>
+            <span>digioffice.com.br</span>
+          </div>
+          <div class="footer-contact-item" style="margin-top:16px; font-size:.8rem; line-height:1.6; color:rgba(255,255,255,.3);">
+            <span>📍</span>
+            <span>Atendimento em todo o Brasil</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        <p>© 2025 Gula.menu — DigiOffice. Todos os direitos reservados.</p>
+        <div class="footer-badge">
+          <span>⭐</span>
+          30 anos de tecnologia para alimentação
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/5511999999999?text=Olá!%20Tenho%20interesse%20no%20Gula.menu.%20Pode%20me%20contar%20mais?" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- Back to Top -->
+  <a href="#hero" class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+    <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2.5" stroke="white" fill="none">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </a>
+
+  <!-- =============================================
+       JAVASCRIPT
+  ============================================= -->
+  <script>
+    /* ===== HEADER SCROLL ===== */
+    const header = document.getElementById('header');
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        header.classList.add('scrolled');
+        backToTop.classList.add('visible');
+      } else {
+        header.classList.remove('scrolled');
+        backToTop.classList.remove('visible');
+      }
+    }, { passive: true });
+
+    /* ===== HAMBURGER MENU ===== */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ===== FAQ ACCORDION ===== */
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+
+      // Open clicked (if wasn't open)
+      if (!isOpen) item.classList.add('open');
+    }
+
+    /* ===== COUNTER ANIMATION ===== */
+    function animateCounter(el) {
+      if (el.dataset.zero) return; // "Zero" is static
+      const target = parseInt(el.dataset.target, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1800;
+      const start = performance.now();
+
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+        el.textContent = (current < 10 ? 'Até ' : '') + current + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+        else el.textContent = (target < 100 ? 'Até ' : '') + target + suffix;
+      }
+      requestAnimationFrame(update);
+    }
+
+    // Trigger counters when section is visible
+    const numbersSection = document.getElementById('numeros');
+    let countersTriggered = false;
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersTriggered) {
+          countersTriggered = true;
+          document.querySelectorAll('.number-big[data-target]').forEach(el => {
+            setTimeout(() => animateCounter(el), 200);
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    counterObserver.observe(numbersSection);
+
+    /* ===== VIDEO PLACEHOLDER ===== */
+    function loadVideo() {
+      const placeholder = document.getElementById('videoPlaceholder');
+      const embed = document.getElementById('videoEmbed');
+      const iframe = document.getElementById('videoIframe');
+
+      // Replace with actual YouTube embed URL when available
+      // iframe.src = 'https://www.youtube.com/embed/VIDEO_ID?autoplay=1';
+      // For now, show a nice fallback
+      placeholder.style.display = 'none';
+      embed.style.display = 'flex';
+      embed.style.alignItems = 'center';
+      embed.style.justifyContent = 'center';
+      embed.style.background = '#111';
+      embed.style.aspectRatio = '16/9';
+      embed.innerHTML = `
+        <div style="text-align:center; padding:40px;">
+          <div style="font-size:3rem; margin-bottom:16px;">🎬</div>
+          <p style="color:rgba(255,255,255,.8); font-size:1.1rem; font-weight:600; margin-bottom:8px;">Vídeo em breve!</p>
+          <p style="color:rgba(255,255,255,.45); font-size:.9rem; margin-bottom:24px;">Substitua esta seção pelo embed do YouTube ou Vimeo do Gula.menu.</p>
+          <a href="#contato" style="display:inline-block; padding:12px 28px; background:var(--orange); color:white; border-radius:50px; font-weight:700; font-size:.95rem;">Agendar Demo ao Vivo →</a>
+        </div>
+      `;
+    }
+
+    /* ===== WHATSAPP MASK ===== */
+    const whatsappInput = document.getElementById('whatsapp');
+
+    whatsappInput.addEventListener('input', function(e) {
+      let v = e.target.value.replace(/\D/g, '');
+      if (v.length > 11) v = v.slice(0, 11);
+      if (v.length > 6) v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+      else if (v.length > 2) v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+      else if (v.length > 0) v = `(${v}`;
+      e.target.value = v;
+    });
+
+    /* ===== FORM VALIDATION & SUBMIT ===== */
+    const leadForm = document.getElementById('leadForm');
+
+    function validateField(id, condition) {
+      const group = document.getElementById(`group-${id}`);
+      if (!group) return condition;
+      if (!condition) {
+        group.classList.add('has-error');
+        return false;
+      } else {
+        group.classList.remove('has-error');
+        return true;
+      }
+    }
+
+    leadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const tipo = document.getElementById('tipo').value;
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const waDigits = whatsapp.replace(/\D/g, '');
+
+      let valid = true;
+      valid = validateField('name', name.length >= 2) && valid;
+      valid = validateField('whatsapp', waDigits.length >= 10) && valid;
+      valid = validateField('email', emailRegex.test(email)) && valid;
+      valid = validateField('tipo', tipo !== '') && valid;
+
+      if (!valid) return;
+
+      // Visual feedback on button
+      const btn = leadForm.querySelector('.form-submit');
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+      btn.style.opacity = '.7';
+
+      // Simulate async submit (replace with actual API call)
+      await new Promise(r => setTimeout(r, 1200));
+
+      // Try to save to table
+      try {
+        const mesas = document.getElementById('mesas').value;
+        const mensagem = document.getElementById('mensagem').value.trim();
+
+        await fetch('tables/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nome: name,
+            whatsapp: whatsapp,
+            email: email,
+            tipo_estabelecimento: tipo,
+            quantidade_mesas: mesas,
+            mensagem: mensagem,
+            origem: 'landing_page_gula_menu'
+          })
+        });
+      } catch (_) { /* silently fail */ }
+
+      // Show success
+      leadForm.style.display = 'none';
+      const successEl = document.getElementById('formSuccess');
+      successEl.style.display = 'block';
+
+      // Confetti effect
+      createConfetti();
+    });
+
+    /* ===== CONFETTI ===== */
+    function createConfetti() {
+      const colors = ['#FF6B00', '#FF8C38', '#FFD700', '#22c55e', '#3b82f6'];
+      const container = document.createElement('div');
+      container.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;';
+      document.body.appendChild(container);
+
+      for (let i = 0; i < 60; i++) {
+        const dot = document.createElement('div');
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const x = Math.random() * 100;
+        const size = Math.random() * 8 + 4;
+        const delay = Math.random() * 0.8;
+        const duration = Math.random() * 1.5 + 1.5;
+
+        dot.style.cssText = `
+          position:absolute;
+          left:${x}%;
+          top:-10px;
+          width:${size}px;
+          height:${size}px;
+          background:${color};
+          border-radius:${Math.random() > 0.5 ? '50%' : '2px'};
+          animation: confettiFall ${duration}s ${delay}s ease-in forwards;
+        `;
+        container.appendChild(dot);
+      }
+
+      // Inject keyframes
+      if (!document.getElementById('confetti-style')) {
+        const style = document.createElement('style');
+        style.id = 'confetti-style';
+        style.textContent = `
+          @keyframes confettiFall {
+            0%   { transform: translateY(0) rotate(0deg); opacity:1; }
+            100% { transform: translateY(110vh) rotate(${Math.random() > 0.5 ? '' : '-'}${Math.floor(Math.random()*360+180)}deg); opacity:0; }
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      setTimeout(() => container.remove(), 4000);
+    }
+
+    /* ===== SMOOTH SCROLL for anchor links ===== */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    /* ===== ACTIVE NAV LINK ===== */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 100) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--orange-light)' : '';
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
